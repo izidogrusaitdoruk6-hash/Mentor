@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MENTOR</title><style>
+:root{--bg:#eef1f4;--ink:#14213d;--card:#fff;--ac:#d9480f;--mut:#5c677d}
+*{box-sizing:border-box;margin:0}body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+header{background:var(--ink);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px;display:flex;justify-content:space-between;align-items:center}
+h1{font:700 26px Georgia,serif}h2{font:700 19px Georgia,serif;margin:22px 0 8px}main{padding:0 18px;max-width:520px;margin:auto}
+.c{background:var(--card);border-left:4px solid var(--ac);border-radius:4px 14px 14px 4px;padding:14px;margin:10px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}small{color:var(--mut)}
+button{font:600 14px system-ui;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 14px}button.alt{background:#dfe4ec;color:var(--ink)}button:disabled{opacity:.45}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #d5dbe5}
+nav button{flex:1;background:none;color:var(--mut);padding:10px 0;font-size:12px}nav button.on{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
+.bar{height:8px;background:#dfe4ec;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
+input{font:16px system-ui;padding:9px;border:1px solid #bcc5d3;border-radius:8px;max-width:100%}img{width:72px;height:72px;border-radius:36px;object-fit:cover}
+</style></head><body><header><h1>MENTOR</h1><button data-a="go:bildirim" id="bell"></button></header><main id="m"></main><nav id="n"></nav><script src="app.js"></script></body></html>

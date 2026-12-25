@@ -1,0 +1,64 @@
+// Ders: başlık | metin | soru | doğru şık | yanlış şık | yanlış şık
+const CAT={"Para yönetimi ve bütçe":["50/30/20 kuralı|Gelirinin yaklaşık yarısını ihtiyaçlara, %30'unu isteklere, %20'sini birikim ve borç ödemeye ayır. Oranları kendi koşullarına göre uyarlayabilirsin.|Birikime ayrılan pay hangisi?|%20|%50|%5","Acil durum fonu|Beklenmedik giderler için 3–6 aylık zorunlu harcaman kadar parayı kolay ulaşılır yerde biriktir. Küçük başla.|Fon neyi karşılamalı?|Zorunlu giderleri|Tatili|Yeni telefonu"],
+"Psikoloji ve hafıza":["Aralıklı tekrar|Bir bilgiyi artan aralıklarla (1, 3, 7 gün) tekrar etmek, tek seferde ezberlemekten daha kalıcıdır.|Hangisi daha kalıcıdır?|Aralıklı tekrar|Tek gece çalışmak|Hiç tekrar etmemek","Geri çağırma|Notu yeniden okumak yerine kapatıp hatırlamaya çalış. Zorlanmak öğrenmeyi güçlendirir.|Etkili yöntem hangisi?|Kendini sınamak|Altını çizmek|Tekrar okumak"],
+"İletişim ve insan ilişkileri":["Aktif dinleme|Sözü kesme, anladığını kendi cümlenle özetle ve açık uçlu soru sor.|Aktif dinlemede ne yapılır?|Anladığını özetlersin|Cevabını hazırlarsın|Sözü tamamlarsın","Ben dili|“Sen hep geç kalıyorsun” yerine “Beklediğimde kaygılanıyorum” de. Suçlama azalır.|Hangisi ben dili?|Kırıldığımı hissettim|Sen düşüncesizsin|Hep böylesin"],
+"Genel kültür":["Göbeklitepe|Şanlıurfa yakınındaki Göbeklitepe, yaklaşık 11.000 yıl önceye uzanan anıtsal yapılara sahiptir.|Göbeklitepe nerede?|Şanlıurfa|Konya|İzmir","Işığın yolculuğu|Güneş ışığı Dünya'ya yaklaşık 8 dakika 20 saniyede ulaşır.|Süre yaklaşık kaç?|8 dakika|8 saniye|8 saat"],
+"Teknoloji ve dijital beceriler":["Güçlü parola|Uzun ve her hesapta farklı parola kullan. Parola yöneticisi ve iki adımlı doğrulama işini kolaylaştırır.|En güvenlisi?|Uzun ve benzersiz parola|Doğum tarihi|Her yerde aynı parola","Oltalama|Acele ettiren mesajlardaki bağlantılara tıklama; adresi kontrol et, kurumu kendin ara.|Şüpheli bağlantıda ne yapılır?|Tıklamadan doğrularsın|Hemen açarsın|Şifreni yazarsın"],
+"Günlük yaşam bilgileri":["Mutfak yangını|Yanan yağa asla su dökme. Güvenliyse ocağı kapat, kapakla ört. Büyürse çık ve 112'yi ara.|Yanan yağa ne yapılır?|Kapakla örtülür|Su dökülür|Üflenir","Gıda saklama|Pişmiş yemeği 2 saat içinde buzdolabına kaldır.|En geç ne zaman?|2 saat içinde|Ertesi gün|10 saat sonra"],
+"İş ve verimlilik":["İki dakika kuralı|İki dakikadan kısa süren işi ertelemeden yap.|Kısa iş için ne yapılır?|Hemen yapılır|Haftaya kalır|Listeye gömülür","Odak blokları|Bildirimleri kapatıp 25 dakika tek işe odaklan, 5 dakika ara ver.|Blok süresi?|25 dakika|3 saat|1 dakika"]};
+const LIFE=["Bugünkü harcamalarını not et","Bir yakınını arayıp hâlini sor","Bir hesabında iki adımlı doğrulamayı aç","Yarının en önemli üç işini yaz","Masanı beş dakika düzenle"];
+const BONUS={"Bileşik etki":"Her gün %1'lik küçük gelişmeler zamanla birikir. Önemli olan süreklilik.","Zaman matrisi":"İşleri önemli/acil diye dörde ayır; önemli ama acil olmayanlara randevu ver."};
+const LM=["Yola çıktın.","Temel atılıyor.","Ritmini buldun.","Merakın güçleniyor.","Bilgin derinleşiyor.","İstikrar senin işin.","Ustalığa yürüyorsun.","Örnek oluyorsun.","Ufkun geniş.","Kendi mentorun oluyorsun."];
+const A=["Zihnin kahvesini istiyor:","Bugünkü sen, dünkü seni geçebilir:","Küçük bir mola, büyük bir fikir:","Merak kapıyı çalıyor:","Beş dakikan var mı?","Beynin yeni raf açtı:","Plan basit:","Gelecekteki sen not bırakmış:","Ekranda işe yarar bir şey:","Sessiz bir meydan okuma:"];
+const B=["bir ders aç.","serini büyüt.","tek soruyla başla.","yeni bir şey öğren.","dünkü bilgini sına.","görevlerine göz at.","bir adım daha at.","merakını doyur.","kendine yatırım yap.","zinciri kırma."];
+const msg=n=>n%10==0?`Özel gün! ${n}. gün: ${["Onluk tamam","Alışkanlık filizlendi","Bir aylık güç","Kırk kere denedin, oldu","Yarı yüz","İki aylık irade","Yetmişlik istikrar","Seksende devrialem","Doksanlık kararlılık","Yüz gün, efsane"][(n/10-1)%10]}.`:`${n}. gün · ${A[(n-1)%10]} ${B[(Math.floor((n-1)/10)+n)%10]}`;
+const key=(d=new Date())=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+let S={name:"Öğrenci",photo:"",xp:0,coin:0,streak:0,last:"",done:[],days:{},ach:[],own:[],log:[],plan:[],on:false,time:"19:00",nid:1000};
+try{Object.assign(S,JSON.parse(localStorage.mentor||"{}"))}catch(e){}
+const save=()=>{try{localStorage.mentor=JSON.stringify(S)}catch(e){alert("İlerleme kaydedilemedi.")}};
+const day=()=>S.days[key()]||(S.days[key()]={xp:0,t:{}});
+const LN=window.Capacitor?.Plugins?.LocalNotifications;
+const level=()=>Math.floor(S.xp/100)+1;
+async function note(cat,text){S.log.unshift({cat,text,at:Date.now(),r:0});S.log=S.log.slice(0,200);save();
+if(S.on&&LN)try{await LN.schedule({notifications:[{id:S.nid=S.nid>1e6?1000:S.nid+1,title:"MENTOR",body:text,schedule:{at:new Date(Date.now()+1000)}}]})}catch(e){console.warn(e)}}
+function gain(xp,coin,why){const l=level();S.xp+=xp;S.coin+=coin;day().xp+=xp;note("XP",`${why}: +${xp} XP, +${coin} MENTOR Parası`);if(level()>l)note("Seviye",`Seviye ${level()}! ${LM[(level()-1)%10]}`);
+[["İlk ders",S.done.length>=1],["Beş ders",S.done.length>=5],["Tüm dersler",S.done.length>=14],["7 günlük seri",S.streak>=7],["Seviye 5",level()>=5]].forEach(([n,ok])=>{if(ok&&!S.ach.includes(n)){S.ach.push(n);S.coin+=25;note("Başarım",`Yeni başarım: ${n}. +25 MENTOR Parası`)}});save()}
+function task(k){const d=day();if(d.t[k])return;d.t[k]=1;gain(15,5,"Günlük görev tamamlandı");if(Object.keys(d.t).length==4)gain(30,20,"Tüm görevler bitti");plan()}
+// Önümüzdeki 14 günü yeniden planlar; her açılışta ve değişiklikte çalışır.
+async function plan(){if(!LN)return;try{const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.filter(x=>x.id<1000).map(x=>({id:x.id}))});
+S.plan.filter(x=>x.at<=Date.now()).forEach(x=>S.log.unshift({...x,r:0}));S.plan=[];if(S.on&&(await LN.checkPermissions()).display=="granted"){const list=[];const[h,m]=S.time.split(":").map(Number);
+for(let i=0;i<14;i++){const add=(id,hh,mm,cat,body)=>{const at=ago(-i);at.setHours(hh,mm,0,0);if(at>new Date()){list.push({id:i*10+id,title:"MENTOR",body,schedule:{at,allowWhileIdle:true}});S.plan.push({cat,text:body,at:+at})}};
+add(1,h,m,"Seri",i<2?msg(Math.max(1,S.streak+i)):`${A[(i+3)%10]} ${B[(i*3)%10]}`);add(2,9,0,"Görev",`Yeni günlük görevlerin hazır (${ago(-i).toLocaleDateString("tr-TR",{weekday:"long"})}).`);
+if(i>0||Object.keys(day().t).length<4)add(3,20,30,"Görev",i?`${B[(i+S.streak)%10].replace(/^./,x=>x.toLocaleUpperCase("tr"))} Günün görevleri açık olabilir.`:"Bugünün görevleri henüz bitmedi.");
+if(i==1)add(4,21,30,"Seri",`${S.streak} günlük serin risk altında. Bugün MENTOR'a uğra.`)}
+await LN.schedule({notifications:list})}save()}catch(e){alert("Bildirimler planlanamadı: "+e.message)}}
+function open_(){const now=Date.now();S.plan.filter(x=>x.at<=now).forEach(x=>S.log.unshift({...x,r:0}));S.plan=S.plan.filter(x=>x.at>now);S.log.sort((a,b)=>b.at-a.at);
+if(S.last!=key()){S.streak=S.last==key(ago(1))?S.streak+1:1;S.last=key();day();gain(5,5,msg(S.streak));note("Görev","Yeni günlük görevlerin geldi.")}save();plan()}
+let page="ana",arg="",filt="Tümü",code="";
+const btn=(a,t,c="",off)=>`<button data-a="${a}" class="${c}" ${off?"disabled":""}>${t}</button>`,card=h=>`<div class="c">${h}</div>`,bar=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+const lessons=c=>CAT[c].map(x=>x.split("|")),all=()=>Object.keys(CAT).flatMap(lessons);
+const quiz=(l,a)=>{const o=[3,4,5],r=l[0].length%3;return `<p><b>${l[2]}</b></p>`+[0,1,2].map(i=>o[(i+r)%3]).map(i=>btn(`${a}:${i==3?1:0}`,l[i],"alt")).join(" ")};
+const V={
+ana(){const d=day(),n=Math.floor(Date.now()/864e5),L=all(),q=L[n%L.length],les=L[(n+3)%L.length];return `<h2>Merhaba, ${S.name.replace(/</g,"")}</h2>`+card(`<div class="row"><b>${S.streak} günlük seri</b><span>${S.coin} Para</span></div><small>${msg(S.streak||1)}</small>`)+card(`Seviye ${level()} · ${S.xp} XP${bar(S.xp%100)}<small>${LM[(level()-1)%10]}</small>`)+`<h2>Günün görevleri (${Object.keys(d.t).length}/4)</h2>`+
+card(`<b>Kısa ders:</b> ${les[0]}<br>${d.t.ders?"✓ Tamamlandı":btn("ders:"+les[0],"Dersi aç")}`)+card(`<b>Hayattan:</b> ${LIFE[n%LIFE.length]}<br>${d.t.hayat?"✓ Tamamlandı":btn("life","Yaptım")}`)+card(d.t.soru?"✓ Bilgi sorusu çözüldü":quiz(q,"soru"))+card(d.t.mini?"✓ Hafıza etkinliği tamamlandı":code=="?"?`Sayı neydi?<br><input id="ans" inputmode="numeric"> ${btn("check","Kontrol et")}`:code?`<h1>${code}</h1><small>Aklında tut…</small>`:`<b>Mini etkinlik:</b> 5 haneli sayıyı hatırla<br>${btn("mini","Başla")}`)},
+ogren(){return `<h2>Öğren</h2>`+Object.keys(CAT).map(c=>{const n=lessons(c).filter(l=>S.done.includes(l[0])).length;return card(`<div class="row"><b>${c}</b>${btn("kat:"+c,"Aç")}</div>${bar(n*50)}<small>${n}/2 ders</small>`)}).join("")},
+kat(){return `<h2>${arg}</h2>`+lessons(arg).map(l=>card(`<div class="row"><b>${l[0]}</b>${btn("ders:"+l[0],S.done.includes(l[0])?"Tekrar et":"Başla")}</div>`)).join("")+btn("go:ogren","Geri","alt")},
+ders(){const l=all().find(x=>x[0]==arg);return `<h2>${l[0]}</h2>`+card(l[1])+card(quiz(l,"cevap"))+btn("go:ogren","Geri","alt")},
+ilerleme(){const x=[6,5,4,3,2,1,0].map(i=>[ago(i),S.days[key(ago(i))]?.xp||0]);return `<h2>Son 7 gün</h2>`+card(x.map(([d,v])=>`<small>${d.toLocaleDateString("tr-TR",{weekday:"short"})} · ${v} XP</small>${bar(v/1.5)}`).join(""))+card(`Toplam ${S.xp} XP · ${S.done.length}/14 ders · ${Object.keys(S.days).length} aktif gün`)},
+odul(){return `<h2>Ödüller · ${S.coin} Para</h2>`+Object.entries(BONUS).map(([k,v])=>card(`<b>Bonus ders: ${k}</b><br>${S.own.includes(k)?v:btn("buy:"+k,"40 Para ile aç","",S.coin<40)}`)).join("")},
+profil(){return `<h2>Profil</h2>`+card(`${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı">`:""}<p><input id="name" value="${S.name.replace(/["<]/g,"")}"> ${btn("name","Kaydet")}</p><small>Fotoğraf seç</small><br><input type="file" id="photo" accept="image/*">`)+card(`Seviye ${level()} · ${S.xp} XP<br>${S.coin} MENTOR Parası<br>${S.streak} günlük seri`)+card(`<b>Başarımlar</b><br>${S.ach.join(", ")||"Henüz yok"}`)+card(`<b>Tamamlanan dersler</b><br>${S.done.join(", ")||"Henüz yok"}`)+card(`<b>Bildirim ayarları</b><p>Saat: <input type="time" id="time" value="${S.time}"></p>${btn("toggle",S.on?"Bildirimleri kapat":"Bildirimleri aç")}${LN?"":"<br><small>Telefon bildirimleri yalnızca APK sürümünde çalışır.</small>"}`)},
+bildirim(){const L=S.log.filter(x=>filt=="Tümü"||x.cat==filt);return `<h2>Bildirim merkezi</h2>`+["Tümü","Seri","Görev","XP","Seviye","Başarım"].map(c=>btn("filt:"+c,c,c==filt?"":"alt")).join(" ")+btn("read","Okundu say","alt")+(L.map(x=>card(`<small>${x.r?"":"● Yeni · "}${x.cat} · ${new Date(x.at).toLocaleString("tr-TR")}</small><br>${x.text}`)).join("")||card("Bu kategoride bildirim yok."))}};
+function draw(){m.innerHTML=V[page]();bell.textContent=`Bildirimler (${S.log.filter(x=>!x.r).length})`;n.innerHTML=[["ana","Ana Sayfa"],["ogren","Öğren"],["ilerleme","İlerleme"],["odul","Ödüller"],["profil","Profil"]].map(([p,t])=>btn("go:"+p,t,p==page?"on":"")).join("")}
+document.addEventListener("click",async e=>{const a=e.target.dataset.a;if(!a)return;const i=a.indexOf(":"),c=i<0?a:a.slice(0,i),v=a.slice(i+1);
+if(c=="go"){page=v;scrollTo(0,0)}if(c=="kat"||c=="ders"){page=c;arg=v;scrollTo(0,0)}
+if(c=="cevap"||c=="soru"){if(v!="1")return alert("Yanlış oldu, tekrar dene.");if(c=="soru")task("soru");else{if(!S.done.includes(arg)){S.done.push(arg);gain(20,10,"Ders tamamlandı")}task("ders");alert("Doğru!");page="ogren"}}
+if(c=="life")task("hayat");if(c=="mini"){code=""+(10000+Math.random()*90000|0);const k=code;setTimeout(()=>{window.secret=k;code="?";draw()},3000)}
+if(c=="check"){if(ans.value==window.secret)task("mini");else alert("Olmadı, yeniden dene.");code=""}
+if(c=="buy"&&S.coin>=40){S.coin-=40;S.own.push(v)}if(c=="name")S.name=document.getElementById("name").value.trim()||"Öğrenci";
+if(c=="filt")filt=v;if(c=="read")S.log.forEach(x=>x.r=1);
+if(c=="toggle"){if(!S.on){if(!LN)return alert("Bu özellik APK sürümünde çalışır.");if((await LN.requestPermissions()).display!="granted")return alert("Bildirim izni verilmedi. Telefon ayarlarından açabilirsin.");S.on=true}else S.on=false;await plan()}
+save();draw()});
+document.addEventListener("change",e=>{if(e.target.id=="time"){S.time=e.target.value||"19:00";save();plan()}
+if(e.target.id=="photo"&&e.target.files[0]){const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=160;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL("image/jpeg",.8);save();draw()};im.onerror=()=>alert("Fotoğraf okunamadı.");im.src=URL.createObjectURL(e.target.files[0])}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){open_();draw()}});
+open_();draw();
